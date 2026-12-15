@@ -6,6 +6,9 @@
     <title>Document</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
+<body>
+    
 <header>
     <a id="backHomeLogo" href="index.html">
         <img src="logos/navBarLogo.png">
@@ -16,8 +19,7 @@
         <a href="food.html">Island Flavors</a>
     </nav>
 </header>
-<main>
-    <body>
+    <main>
         <div id="hero"> <!-- This is for the hero image-->
             <h1>Puerto Rico from the Inside Out</h1>
             <p>— Mainstream travel itineraries funnel visitors directly into high-density resort strips, missing the rich cultural patchwork of the island. De la Isla guides travelers and diaspora explorers through authentic communities, quiet coastal villages, mountain backroads, and local treasures.</p>
@@ -75,26 +77,32 @@
                 </div>
                 <div>
                     <img class="img img2" src="Images\interactive\metro-north-coast.png">
-                    <a>Beyond Old San Juan—Santurce street art murals, coastal Piñones kiosks, and northern karst country.</a>
+                    
                 </div>
                 <div>
                     <img class="img img3" src="Images\interactive\cordillera-central.png">
-                    <a>The heart of Jíbaro heritage, mountain coffee haciendas, cool mist forests, and roadside lechoneras.</a>
+                    
                 </div>
                 <div>  
                     <img class="img img4" src="Images\interactive\porta-del-sol.png">
-                    <a>Rincón surf breaks, Cabo Rojo dramatic limestone cliffs, historic lighthouses, coastal lagoons, and tranquil beach pueblos.</a>
+                    
                 </div> 
                 <div> 
                     <img class="img img5" src="Images\interactive\porta-caribe.png">
-                    <a>Neoclassical architecture in Ponce, coastal Creole traditions, and dry-forest coastlines.</a>
+                    
                 </div> 
                 <div> 
                     <img class="img img6" src="Images\interactive\east-offshore-cays.png">
-                    <a>El Yunque rainforest foothills, coastal mangroves, and the secluded island cays of Vieques and Culebra.</a>
+                    
                 </div>
         </div>
-        <br>
+                <ul>
+                    <li>Metro & North Coast: Beyond Old San Juan—Santurce street art murals, coastal Piñones kiosks, and northern karst country.</li>
+                    <li>La Corillera Central: The heart of Jíbaro heritage, mountain coffee haciendas, cool mist forests, and roadside lechoneras.</li>
+                    <li>Porta del Sol: Rincón surf breaks, Cabo Rojo dramatic limestone cliffs, historic lighthouses, coastal lagoons, and tranquil beach pueblos.</li>
+                    <li>Porta Caribe: Neoclassical architecture in Ponce, coastal Creole traditions, and dry-forest coastlines.</li>
+                    <li>The East & Offshore Cays: El Yunque rainforest foothills, coastal mangroves, and the secluded island cays of Vieques and Culebra.</li>
+                </ul>
 
         <Section>
                 <!-- Slideshow container -->
@@ -123,21 +131,50 @@
             <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
             <a class="next" onclick="plusSlides(1)">&#10095;</a>
             </div>
-            
-            <!-- -->
-            <div class="NoSlidePhoto">
-                <img src="Images\Home\Cerro_de_Punta.jpg" style="width:100%">
-                <div class="text">Cerro de Punta in Jayuya</div>
-            </div>
-
-            <div class="NoSlidePhoto">
-                <img src="Images\Home\Cueva_del_Viento.jpg" style="width:100%">
-                <div class="text">Cueva del Viento in Bosque Estatal de Guajataca</div>
-            </div>
         </Section>
+            <!-- -->
+        <div class="NoSlidePhoto">
+            <img src="Images\Home\Cerro_de_Punta.jpg" style="width:100%">
+            <a>Cerro de Punta in Jayuya</a>
+        </div>
+        <div class="NoSlidePhoto">
+            <img src="Images\Home\Cueva_del_Viento.jpg" style="width:100%">
+            <a>Cueva del Viento in Bosque Estatal de Guajataca</a>
+        </div>
+        
     </main>
     <footer>
         <a>@De la Isla - Created by Dominic da Fonseca - Planned by Malachi Harris - WDD 130 - Pure HTML5 & CSS</a>
     </footer>
+    <script>
+    let slideIndex = 1;
+showSlides(slideIndex);
+
+// Next/previous controls
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+// Thumbnail image controls
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let i;
+  let slides = document.getElementsByClassName("mySlides");
+  let dots = document.getElementsByClassName("dot");
+  if (n > slides.length) {slideIndex = 1}
+  if (n < 1) {slideIndex = slides.length}
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active";
+}
+</script>
 </body>
 </html>
